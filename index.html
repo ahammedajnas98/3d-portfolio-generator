@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orbit Studio • 3D Portfolio Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="scene.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong><span class="logo">◈</span> Orbit Studio</strong>
+      <span id="save" role="status"></span>
+      <button id="preview">Preview</button>
+      <button class="primary" id="export">↓ Export HTML</button>
+    </header>
+    <div class="workspace">
+      <aside>
+        <nav aria-label="Editor panels">
+          <button data-tab="profile" class="current">Profile</button>
+          <button data-tab="work">Projects</button>
+          <button data-tab="design">Design</button>
+        </nav>
+        <section id="profile">
+          <h2>About you</h2>
+          <label>Full name<input data-field="name" maxlength="90" /></label>
+          <label>Professional title<input data-field="role" /></label>
+          <label
+            >Short bio<textarea data-field="bio" rows="4"></textarea>
+          </label>
+          <label
+            >Skills, separated by commas<input data-field="skills"
+          /></label>
+          <label>Public email<input type="email" data-field="email" /></label>
+          <label
+            >GitHub username<input data-field="github" placeholder="octocat"
+          /></label>
+          <label class="check"
+            ><input type="checkbox" data-field="available" /> Available for
+            work</label
+          >
+        </section>
+        <section id="work" hidden>
+          <h2>Selected work</h2>
+          <form id="import">
+            <label
+              >GitHub username<input
+                required
+                pattern="[a-zA-Z0-9][a-zA-Z0-9-]{0,38}"
+                id="handle"
+                placeholder="octocat"
+            /></label>
+            <button class="primary">Import public projects</button>
+            <small role="status" id="result"
+              >Appends up to six recent original repositories.</small
+            >
+          </form>
+          <div id="fields"></div>
+          <button id="add">＋ Add project</button>
+        </section>
+        <section id="design" hidden>
+          <h2>Customize your scene</h2>
+          <label
+            >3D sculpture<select data-field="shape">
+              <option>Knot</option>
+              <option>Halo</option>
+              <option>Bloom</option>
+            </select></label
+          >
+          <label>Accent color<input type="color" data-field="color" /></label>
+          <label
+            >Rotation speed<input
+              type="range"
+              min="0"
+              max="3"
+              step=".1"
+              data-field="speed"
+          /></label>
+          <small
+            >Drag the sculpture to rotate it. Set speed to zero to stop
+            automatic rotation.</small
+          >
+        </section>
+        <hr />
+        <button id="reset">Restore example</button>
+      </aside>
+      <div class="stage">
+        <div class="bar">
+          <b>● &nbsp; LIVE PREVIEW</b><button id="size">Mobile view</button>
+        </div>
+        <iframe
+          title="Portfolio preview"
+          sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+        ></iframe>
+      </div>
+    </div>
+  </body>
+</html>
